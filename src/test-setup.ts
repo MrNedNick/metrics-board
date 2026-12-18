@@ -1,4 +1,9 @@
 import '@testing-library/jest-dom/vitest'
+import { vi } from 'vitest'
+
+// The generator applies a weekend dip to today's rolling history. Pin the date
+// so the same seed produces the same totals while timers still run normally.
+vi.setSystemTime(new Date(2026, 8, 27, 12))
 
 // jsdom has no <dialog> behaviour, and the modal in the registry is built on
 // the real element. This is the smallest stand-in that keeps the tests honest:
